@@ -1,0 +1,10 @@
+#pragma once
+
+// このファイルを include/app_config.h にコピーして、自分の環境に合わせて書き換えてください
+//   cp include/app_config.h.example include/app_config.h
+#define WIFI_SSID "your-ssid"
+#define WIFI_PASSWORD "your-password"
+
+#define TRAINLCD_ENDPOINT "https://your-trainlcd-endpoint.example.com"
+// APIから多めに取得し、groupId でまとめてから表示する
+#define SEARCH_LIMIT 20
