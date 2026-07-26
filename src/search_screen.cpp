@@ -250,19 +250,25 @@ static void drawStations(JsonArray stations) {
       index++;
       continue;
     }
-    if (y + 104 > yMax) {
+    // 縦画面は幅が狭いので住所は載せない (詳細画面で表示)
+    const String nameLine = String(st["name"] | "") + " (" +
+                            (st["nameKatakana"] | "") + " / " +
+                            stripMacrons(st["nameRoman"] | "") + ")";
+    d.setFont(FONT_L);
+    // 長い駅名は折り返して2行になるぶん高さを見込む
+    const int nameLines =
+        d.textWidth(nameLine.c_str()) > d.width() - 16 ? 2 : 1;
+    if (y + 104 + (nameLines - 1) * 38 > yMax) {
       resultsAtEnd = false;
       break;
     }
     const int32_t entryTop = y;
 
-    // 縦画面は幅が狭いので住所は載せない (詳細画面で表示)
-    d.setFont(FONT_L);
     d.setTextColor(TFT_WHITE, TFT_BLACK);
     d.setCursor(8, y);
-    d.printf("%s (%s / %s)", st["name"] | "", st["nameKatakana"] | "",
-             stripMacrons(st["nameRoman"] | "").c_str());
-    y += 38;
+    d.print(nameLine);
+    // 折り返し後の実際のカーソル位置を基準にして、バッジと重ならないようにする
+    y = d.getCursorY() + 38;
 
     // 路線を色付きバッジで並べる (最大2行まで折り返し)
     d.setFont(FONT_S);
